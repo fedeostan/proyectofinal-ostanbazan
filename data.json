@@ -1,0 +1,146 @@
+{
+  "criptomonedas": [
+    {
+      "id": "bitcoin",
+      "nombre": "Bitcoin",
+      "simbolo": "BTC",
+      "precio_usd": 43250.75,
+      "cambio_24h": 2.34,
+      "icono": "₿",
+      "descripcion": "La primera y más conocida criptomoneda del mundo"
+    },
+    {
+      "id": "ethereum",
+      "nombre": "Ethereum",
+      "simbolo": "ETH",
+      "precio_usd": 2680.42,
+      "cambio_24h": -1.87,
+      "icono": "Ξ",
+      "descripcion": "Plataforma de contratos inteligentes y aplicaciones descentralizadas"
+    },
+    {
+      "id": "cardano",
+      "nombre": "Cardano",
+      "simbolo": "ADA",
+      "precio_usd": 0.487,
+      "cambio_24h": 3.21,
+      "icono": "₳",
+      "descripcion": "Blockchain de tercera generación enfocada en sostenibilidad"
+    },
+    {
+      "id": "solana",
+      "nombre": "Solana",
+      "simbolo": "SOL",
+      "precio_usd": 98.73,
+      "cambio_24h": 5.67,
+      "icono": "◎",
+      "descripcion": "Blockchain de alta velocidad para aplicaciones descentralizadas"
+    },
+    {
+      "id": "polkadot",
+      "nombre": "Polkadot",
+      "simbolo": "DOT",
+      "precio_usd": 7.89,
+      "cambio_24h": -0.93,
+      "icono": "●",
+      "descripcion": "Red multi-cadena que permite la interoperabilidad"
+    },
+    {
+      "id": "chainlink",
+      "nombre": "Chainlink",
+      "simbolo": "LINK",
+      "precio_usd": 14.56,
+      "cambio_24h": 1.78,
+      "icono": "⬡",
+      "descripcion": "Red de oráculos descentralizada para contratos inteligentes"
+    },
+    {
+      "id": "binance-coin",
+      "nombre": "BNB",
+      "simbolo": "BNB",
+      "precio_usd": 315.28,
+      "cambio_24h": -2.15,
+      "icono": "◆",
+      "descripcion": "Token nativo del exchange Binance y BSC"
+    },
+    {
+      "id": "ripple",
+      "nombre": "XRP",
+      "simbolo": "XRP",
+      "precio_usd": 0.623,
+      "cambio_24h": 4.32,
+      "icono": "◉",
+      "descripcion": "Criptomoneda enfocada en pagos internacionales rápidos"
+    },
+    {
+      "id": "litecoin",
+      "nombre": "Litecoin",
+      "simbolo": "LTC",
+      "precio_usd": 73.45,
+      "cambio_24h": 1.09,
+      "icono": "Ł",
+      "descripcion": "Versión ligera de Bitcoin con transacciones más rápidas"
+    },
+    {
+      "id": "polygon",
+      "nombre": "Polygon",
+      "simbolo": "MATIC",
+      "precio_usd": 0.892,
+      "cambio_24h": 6.78,
+      "icono": "⬢",
+      "descripcion": "Solución de escalabilidad para Ethereum"
+    },
+    {
+      "id": "avalanche",
+      "nombre": "Avalanche",
+      "simbolo": "AVAX",
+      "precio_usd": 37.21,
+      "cambio_24h": -1.45,
+      "icono": "▲",
+      "descripcion": "Plataforma de contratos inteligentes altamente escalable"
+    },
+    {
+      "id": "dogecoin",
+      "nombre": "Dogecoin",
+      "simbolo": "DOGE",
+      "precio_usd": 0.087,
+      "cambio_24h": 12.34,
+      "icono": "Ð",
+      "descripcion": "Criptomoneda meme basada en la cultura de internet"
+    }
+  ],
+  "tasas_conversion": {
+    "bitcoin": {
+      "ethereum": 16.125,
+      "cardano": 88743.71,
+      "solana": 437.92,
+      "polkadot": 5481.04,
+      "chainlink": 2970.98,
+      "binance-coin": 137.14,
+      "ripple": 69388.58,
+      "litecoin": 588.78,
+      "polygon": 48486.20,
+      "avalanche": 1162.17,
+      "dogecoin": 497126.44
+    },
+    "ethereum": {
+      "bitcoin": 0.062,
+      "cardano": 5502.88,
+      "solana": 27.15,
+      "polkadot": 339.79,
+      "chainlink": 184.14,
+      "binance-coin": 8.50,
+      "ripple": 4304.52,
+      "litecoin": 36.51,
+      "polygon": 3006.51,
+      "avalanche": 72.04,
+      "dogecoin": 30832.41
+    }
+  },
+  "configuracion": {
+    "ultima_actualizacion": "2024-12-20T10:30:00Z",
+    "precision_decimal": 8,
+    "moneda_base": "USD",
+    "intervalo_actualizacion": 300000
+  }
+}

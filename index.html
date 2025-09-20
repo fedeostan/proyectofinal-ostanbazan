@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoConverter - Convertidor de Criptomonedas</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50 font-['Inter']">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">CryptoConverter</h1>
+            <p class="text-gray-600">Convertí entre diferentes criptomonedas de forma instantánea</p>
+        </header>
+
+        <!-- Loading Spinner -->
+        <div id="loading" class="text-center py-8">
+            <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+            <p class="mt-2 text-gray-600">Cargando datos de criptomonedas...</p>
+        </div>
+
+        <!-- Main Content -->
+        <div id="mainContent" class="hidden">
+            <!-- Converter Card -->
+            <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-6">Convertidor</h2>
+                
+                <div class="space-y-6">
+                    <!-- Selectores de criptomonedas -->
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Desde -->
+                        <div class="space-y-4">
+                            <label class="block text-sm font-medium text-gray-700">Desde</label>
+                            <select id="fromCrypto" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option value="">Seleccioná una criptomoneda</option>
+                            </select>
+                        </div>
+
+                        <!-- Hacia -->
+                        <div class="space-y-4">
+                            <label class="block text-sm font-medium text-gray-700">Hacia</label>
+                            <select id="toCrypto" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option value="">Seleccioná una criptomoneda</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Campo de cantidad -->
+                    <div class="space-y-4">
+                        <label class="block text-sm font-medium text-gray-700">Cantidad</label>
+                        <input type="number" id="fromAmount" placeholder="Ingresá la cantidad a convertir" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" min="0" step="any">
+                    </div>
+
+                    <!-- Resultado -->
+                    <div class="space-y-4">
+                        <label class="block text-sm font-medium text-gray-700">Resultado</label>
+                        <input type="text" id="toAmount" placeholder="El resultado aparecerá aquí" class="w-full p-3 border border-gray-300 rounded-lg bg-gray-50" readonly>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex justify-center">
+                    <button id="convertBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-8 rounded-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed">
+                        Convertir
+                    </button>
+                </div>
+
+                <!-- Resultado detallado -->
+                <div id="conversionResult" class="hidden mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Tasa de conversión</p>
+                                <p id="conversionRate" class="text-lg font-semibold text-gray-800"></p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm text-gray-600">Última actualización</p>
+                                <p id="lastUpdate" class="text-sm text-gray-800"></p>
+                            </div>
+                        </div>
+                        <div class="border-t border-blue-200 pt-4">
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <p class="text-sm text-gray-600">Valor en USD (Desde)</p>
+                                    <p id="fromUsdValue" class="text-lg font-semibold text-green-600"></p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-600">Valor en USD (Hacia)</p>
+                                    <p id="toUsdValue" class="text-lg font-semibold text-green-600"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Historial -->
+            <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-semibold text-gray-800">Historial de Conversiones</h2>
+                    <button id="clearHistoryBtn" class="text-red-600 hover:text-red-700 text-sm font-medium">
+                        Limpiar Historial
+                    </button>
+                </div>
+                <div id="historyContainer">
+                    <p class="text-gray-500 text-center py-8">No hay conversiones realizadas aún</p>
+                </div>
+            </div>
+
+            <!-- Precios Actuales -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-6">Precios Actuales (USD)</h2>
+                <div id="pricesContainer" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="fixed top-4 right-4 z-50 space-y-2"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
